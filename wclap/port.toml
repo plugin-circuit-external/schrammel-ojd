@@ -1,0 +1,333 @@
+title = "Schrammel OJD"
+description = "Model of a modern classic guitar overdrive pedal"
+authors = ["Janos Buttgereit"]
+license = "GPL-3.0-or-later"
+homepage = "https://schrammel.io"
+
+[upstream]
+repository = "https://github.com/JanosGit/Schrammel_OJD"
+commit = "18d78cbcccc0b27e8242f2e1ef10ee663f680ed8"
+changes = "Built for WebAssembly, with the editor as a separate web module, and without the request for news and updates."
+
+[[component]]
+name = "PluginBase"
+license = "MIT"
+url = "https://github.com/JanosGit/PluginBase"
+revision = "256036cb23b9bef3121da58d137ffe0778a13852"
+paths = ["Ext/JBPluginBase"]
+notice = ["Ext/JBPluginBase/LICENSE"]
+
+[[component]]
+name = "JSON for Modern C++"
+license = "MIT"
+url = "https://github.com/nlohmann/json"
+revision = "55f93686c01528224f448c19128836e7df245f72"
+paths = ["Ext/JBPluginBase/Ext/json"]
+notice = ["Ext/JBPluginBase/Ext/json/LICENSE.MIT"]
+
+[[component]]
+name = "Resvg4JUCE"
+license = "MPL-2.0"
+url = "https://github.com/JanosGit/Resvg4JUCE"
+revision = "3f9fecb4111a2ceed2525d9f9ec206fd43d4484a"
+copyright = ["Janos Buttgereit"]
+paths = ["Ext/Resvg4JUCE"]
+notice = ["Ext/Resvg4JUCE/LICENSE"]
+
+[[component]]
+name = "resvg"
+license = "Apache-2.0 OR MIT"
+url = "https://github.com/linebender/resvg"
+revision = "b923c756ac3fbbbac9d456a1485bdd8158438b7f"
+note = "with its crates usvg, svgtypes and c-api"
+paths = ["Ext/Resvg4JUCE/Ext/resvg"]
+notice = ["Ext/Resvg4JUCE/Ext/resvg/LICENSE-MIT"]
+
+[[component]]
+name = "Source Code Pro"
+kind = "font"
+license = "OFL-1.1"
+url = "https://github.com/adobe-fonts/source-code-pro"
+copyright = ["Copyright 2010, 2012 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'."]
+paths = ["BinaryResources/Fonts/SourceCodePro-Regular.ttf"]
+notice = ["BinaryResources/Fonts/OFL.txt"]
+
+[[component]]
+name = "grommet-icons"
+license = "Apache-2.0"
+url = "https://github.com/grommet/grommet-icons"
+note = "the icon of the settings button, changed"
+paths = ["wclap/assets/settings-option.svg"]
+notice = ["BinaryResources/Graphics/grommet-icons/LICENSE"]
+
+[[component]]
+name = "Rust standard library"
+kind = "runtime"
+license = "MIT OR Apache-2.0"
+url = "https://github.com/rust-lang/rust"
+revision = "1.94.1"
+copyright = ["Copyright (c) The Rust Project Contributors"]
+notice = ["wclap/licenses/rust/rust.txt"]
+
+# What the link map of ui.wasm has of the standard library's own parts and crates. dlmalloc and rustc-demangle aren't in it
+
+[[component]]
+name = "compiler-builtins"
+kind = "runtime"
+license = "MIT AND Apache-2.0 WITH LLVM-exception"
+url = "https://github.com/rust-lang/rust"
+revision = "1.94.1"
+note = "part of the Rust standard library, with libm (MIT)"
+notice = ["wclap/licenses/rust/compiler-builtins.txt", "wclap/licenses/rust/libm.txt"]
+
+[[component]]
+name = "hashbrown"
+kind = "runtime"
+license = "MIT OR Apache-2.0"
+url = "https://github.com/rust-lang/hashbrown"
+revision = "0.16.1"
+note = "part of the Rust standard library"
+notice = ["wclap/licenses/rust/hashbrown.txt"]
+
+[[component]]
+name = "Unicode data"
+kind = "runtime"
+license = "Unicode-3.0"
+url = "https://www.unicode.org/"
+revision = "Rust 1.94.1"
+note = "tables in the Rust standard library"
+copyright = ["Copyright (c) 1991-2024 Unicode, Inc."]
+notice = ["wclap/licenses/rust/unicode.txt"]
+
+# The crates resvg needs, compiled into ui.wasm. cargo tree lists them; resvg/Cargo.lock has the versions
+
+[[component]]
+name = "adler2"
+license = "0BSD OR MIT OR Apache-2.0"
+url = "https://github.com/oyvindln/adler2"
+revision = "2.0.1"
+notice = ["wclap/licenses/rust/adler2.txt"]
+
+[[component]]
+name = "arrayref"
+license = "BSD-2-Clause"
+url = "https://github.com/droundy/arrayref"
+revision = "0.3.9"
+notice = ["wclap/licenses/rust/arrayref.txt"]
+
+[[component]]
+name = "arrayvec"
+license = "MIT OR Apache-2.0"
+url = "https://github.com/bluss/arrayvec"
+revision = "0.7.8"
+notice = ["wclap/licenses/rust/arrayvec.txt"]
+
+[[component]]
+name = "bitflags"
+license = "MIT OR Apache-2.0"
+url = "https://github.com/bitflags/bitflags"
+revision = "2.13.1"
+notice = ["wclap/licenses/rust/bitflags.txt"]
+
+[[component]]
+name = "bytemuck"
+license = "Zlib OR Apache-2.0 OR MIT"
+url = "https://github.com/Lokathor/bytemuck"
+revision = "1.25.2"
+notice = ["wclap/licenses/rust/bytemuck.txt"]
+
+[[component]]
+name = "cfg-if"
+license = "MIT OR Apache-2.0"
+url = "https://github.com/rust-lang/cfg-if"
+revision = "1.0.4"
+notice = ["wclap/licenses/rust/cfg-if.txt"]
+
+[[component]]
+name = "crc32fast"
+license = "MIT OR Apache-2.0"
+url = "https://github.com/srijs/rust-crc32fast"
+revision = "1.5.0"
+notice = ["wclap/licenses/rust/crc32fast.txt"]
+
+[[component]]
+name = "data-url"
+license = "MIT OR Apache-2.0"
+url = "https://github.com/servo/rust-url"
+revision = "0.3.2"
+notice = ["wclap/licenses/rust/data-url.txt"]
+
+[[component]]
+name = "fdeflate"
+license = "MIT OR Apache-2.0"
+url = "https://github.com/image-rs/fdeflate"
+revision = "0.3.7"
+notice = ["wclap/licenses/rust/fdeflate.txt"]
+
+[[component]]
+name = "fearless_simd"
+license = "Apache-2.0 OR MIT"
+url = "https://github.com/linebender/fearless_simd"
+revision = "1.3.0"
+notice = ["wclap/licenses/rust/fearless_simd.txt"]
+
+[[component]]
+name = "filtra"
+license = "Apache-2.0 OR MIT"
+url = "https://github.com/LaurenzV/filtra"
+revision = "0.1.0"
+notice = ["wclap/licenses/rust/filtra.txt"]
+
+[[component]]
+name = "filtra_core"
+license = "Apache-2.0 OR MIT"
+url = "https://github.com/LaurenzV/filtra"
+revision = "0.1.0"
+notice = ["wclap/licenses/rust/filtra_core.txt"]
+
+[[component]]
+name = "filtra_kernels"
+license = "Apache-2.0 OR MIT"
+url = "https://github.com/LaurenzV/filtra"
+revision = "0.1.0"
+notice = ["wclap/licenses/rust/filtra_kernels.txt"]
+
+[[component]]
+name = "filtra_types"
+license = "Apache-2.0 OR MIT"
+url = "https://github.com/LaurenzV/filtra"
+revision = "0.1.0"
+notice = ["wclap/licenses/rust/filtra_types.txt"]
+
+[[component]]
+name = "flate2"
+license = "MIT OR Apache-2.0"
+url = "https://github.com/rust-lang/flate2-rs"
+revision = "1.1.9"
+notice = ["wclap/licenses/rust/flate2.txt"]
+
+[[component]]
+name = "float-cmp"
+license = "MIT"
+url = "https://github.com/mikedilger/float-cmp"
+revision = "0.9.0"
+notice = ["wclap/licenses/rust/float-cmp.txt"]
+
+[[component]]
+name = "imagesize"
+license = "MIT"
+url = "https://github.com/Roughsketch/imagesize"
+revision = "0.15.0"
+notice = ["wclap/licenses/rust/imagesize.txt"]
+
+[[component]]
+name = "kurbo"
+license = "Apache-2.0 OR MIT"
+url = "https://github.com/linebender/kurbo"
+revision = "0.13.1"
+notice = ["wclap/licenses/rust/kurbo.txt"]
+
+[[component]]
+name = "log"
+license = "MIT OR Apache-2.0"
+url = "https://github.com/rust-lang/log"
+revision = "0.4.33"
+notice = ["wclap/licenses/rust/log.txt"]
+
+[[component]]
+name = "memchr"
+license = "Unlicense OR MIT"
+url = "https://github.com/BurntSushi/memchr"
+revision = "2.8.3"
+notice = ["wclap/licenses/rust/memchr.txt"]
+
+[[component]]
+name = "miniz_oxide"
+license = "MIT OR Zlib OR Apache-2.0"
+url = "https://github.com/Frommi/miniz_oxide"
+revision = "0.8.9"
+notice = ["wclap/licenses/rust/miniz_oxide.txt"]
+
+[[component]]
+name = "pico-args"
+license = "MIT"
+url = "https://github.com/RazrFalcon/pico-args"
+revision = "0.5.0"
+notice = ["wclap/licenses/rust/pico-args.txt"]
+
+[[component]]
+name = "png"
+license = "MIT OR Apache-2.0"
+url = "https://github.com/image-rs/image-png"
+revision = "0.18.1"
+notice = ["wclap/licenses/rust/png.txt"]
+
+[[component]]
+name = "polycool"
+license = "MIT OR Apache-2.0"
+url = "https://github.com/linebender/kurbo"
+revision = "0.4.0"
+notice = ["wclap/licenses/rust/polycool.txt"]
+
+[[component]]
+name = "rgb"
+license = "MIT"
+url = "https://github.com/kornelski/rust-rgb"
+revision = "0.8.53"
+notice = ["wclap/licenses/rust/rgb.txt"]
+
+[[component]]
+name = "roxmltree"
+license = "MIT OR Apache-2.0"
+url = "https://github.com/RazrFalcon/roxmltree"
+revision = "0.21.1"
+notice = ["wclap/licenses/rust/roxmltree.txt"]
+
+[[component]]
+name = "simd-adler32"
+license = "MIT"
+url = "https://github.com/mcountryman/simd-adler32"
+revision = "0.3.10"
+notice = ["wclap/licenses/rust/simd-adler32.txt"]
+
+[[component]]
+name = "simplecss"
+license = "Apache-2.0 OR MIT"
+url = "https://github.com/linebender/simplecss"
+revision = "0.2.2"
+notice = ["wclap/licenses/rust/simplecss.txt"]
+
+[[component]]
+name = "siphasher"
+license = "MIT OR Apache-2.0"
+url = "https://github.com/jedisct1/rust-siphash"
+revision = "1.0.3"
+notice = ["wclap/licenses/rust/siphasher.txt"]
+
+[[component]]
+name = "smallvec"
+license = "MIT OR Apache-2.0"
+url = "https://github.com/servo/rust-smallvec"
+revision = "1.15.2"
+notice = ["wclap/licenses/rust/smallvec.txt"]
+
+[[component]]
+name = "strict-num"
+license = "MIT"
+url = "https://github.com/RazrFalcon/strict-num"
+revision = "0.1.1"
+notice = ["wclap/licenses/rust/strict-num.txt"]
+
+[[component]]
+name = "tiny-skia"
+license = "BSD-3-Clause"
+url = "https://github.com/linebender/tiny-skia"
+revision = "0.12.0"
+notice = ["wclap/licenses/rust/tiny-skia.txt"]
+
+[[component]]
+name = "tiny-skia-path"
+license = "BSD-3-Clause"
+url = "https://github.com/linebender/tiny-skia"
+revision = "0.12.0"
+notice = ["wclap/licenses/rust/tiny-skia-path.txt"]

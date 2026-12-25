@@ -1,0 +1,23 @@
+name: WebCLAP
+
+on:
+  push:
+    branches: [wclap]
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Release the bundle if it passes
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  wclap:
+    uses: plugin-circuit-external/circuit-forge/.github/workflows/port.yml@main
+    with:
+      name: schrammel-ojd
+      submodules: Ext/JBPluginBase Ext/JBPluginBase//Ext/json Ext/Resvg4JUCE Ext/Resvg4JUCE//Ext/resvg
+      prepare: rustup toolchain install 1.94.1 --profile minimal --target wasm32-unknown-unknown --no-self-update
+      release: ${{ inputs.release == true }}

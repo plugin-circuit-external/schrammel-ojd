@@ -94,14 +94,23 @@ void OJDAudioProcessor::processBlock (juce::dsp::AudioBlock<float>& block)
 }
 
 
-juce::AudioProcessorEditor* OJDAudioProcessor::createEditor() { return new OJDAudioProcessorEditor (*this); }
+juce::AudioProcessorEditor* OJDAudioProcessor::createEditor()
+{
+#if OJD_HEADLESS
+    return nullptr;
+#else
+    return new OJDAudioProcessorEditor (*this);
+#endif
+}
 
 void OJDAudioProcessor::checkForMessageOfTheDay()
 {
+#if ! OJD_NO_NETWORK
     auto& settingsManager = *jb::SettingsManager::getInstance();
     auto lastVersion = settingsManager.getInt64Setting ("LastMOTDVersionDisplayed", -1);
 
     infoAndUpdateMessage = messageOfTheDay.checkForNewMessages (lastVersion);
+#endif
 }
 
 std::unique_ptr<jb::MessageOfTheDay::InfoAndUpdate> OJDAudioProcessor::getMessageOfTheDay (int timeoutMilliseconds)
@@ -201,5 +210,12 @@ void OJDAudioProcessor::parameterChanged (const juce::String& parameterID, float
 // This creates new instances of the plugin..
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
-    return new OJDAudioProcessor();
+    auto processor = std::make_unique<OJDAudioProcessor>();
+
+#if OJD_HEADLESS
+    // Mono is the default, and nobody asks the module for another layout
+    processor->setBusesLayout ({ { juce::AudioChannelSet::stereo() }, { juce::AudioChannelSet::stereo() } });
+#endif
+
+    return processor.release();
 }

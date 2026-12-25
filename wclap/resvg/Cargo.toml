@@ -1,0 +1,31 @@
+# resvg's C interface as a static library for ui.wasm. The original builds the same sources with its own Cargo.toml; this one
+# leaves out text and pictures inside of SVGs, which the artwork has none of.
+[package]
+name = "resvg-wclap"
+version = "0.51.0"
+edition = "2024"
+license = "Apache-2.0 OR MIT"
+publish = false
+
+[lib]
+name = "resvg_wclap"
+crate-type = ["staticlib"]
+
+[dependencies]
+log = "0.4"
+resvg = { path = "../../Ext/Resvg4JUCE/Ext/resvg/crates/resvg", default-features = false }
+
+# What the sources ask for
+[features]
+svgz = []
+text = []
+system-fonts = []
+memmap-fonts = []
+raster-images = []
+
+[profile.release]
+panic = "abort"
+lto = true
+codegen-units = 1
+
+[workspace]
